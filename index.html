@@ -1,264 +1,445 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>An Vo | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="styles.css"/>
-    <script defer src="app.js"></script>
-</head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">An Vo</div>
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
-                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+  <head>
+    <!-- Site title, link previews and local fonts. The social preview uses the hero photograph. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#32231c" />
+    <meta
+      name="description"
+      content="An Vo, a software engineer studying computer science and mathematics at the University of Oregon. Explore selected projects, experience and contact information."
+    />
+    <link rel="canonical" href="https://anvovn.github.io/" />
+    <meta property="og:title" content="An Vo — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Selected software projects, systems programming and teaching at the University of Oregon."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anvovn.github.io/" />
+    <meta property="og:image" content="https://anvovn.github.io/assets/cascades.webp" />
+    <title>An Vo — Software Engineer</title>
+    <link rel="icon" href="assets/name.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/cascades.webp" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Load the editable project records before the interaction code. -->
+    <script src="projects.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body id="home">
+    <!-- Reusable line icons for the controls below. -->
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="search-icon" viewBox="0 0 24 24">
+        <circle cx="10.4" cy="10.4" r="7.5" />
+        <path d="m16.2 16.2 5.4 5.4" />
+      </symbol>
+      <symbol id="hamburger" viewBox="0 0 24 24">
+        <path d="M1 5h22M1 12h22M1 19h22" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m4 4 16 16M4 20 20 4" />
+      </symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+        <path d="M2 12h20M4 6.3Q12 10 20 6.3M4 17.7Q12 14 20 17.7" />
+      </symbol>
+      <symbol id="list" viewBox="0 0 24 24">
+        <path d="M1 5h3m3 0h16M1 12h3m3 0h16M1 19h3m3 0h16" />
+      </symbol>
+      <symbol id="panel" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM8 4v16" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M1 12h22M12 1v22" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m4 8 8 8 8-8" /></symbol>
+    </svg>
+
+    <a href="#about" class="skip">Skip to about me</a>
+
+    <!-- Header. Keep these anchors in the same order as the main sections and the menu below. -->
+    <header class="masthead" id="header">
+      <div class="inset bar">
+        <a class="site-name" href="#home" aria-label="An Vo, home">An Vo</a>
+        <nav class="nav" aria-label="Main">
+          <a class="text-link" href="#about">About</a>
+          <a class="text-link" href="#experience">Experience</a>
+          <a class="text-link" href="#projects">Work</a>
+          <a class="contact-link" href="#contact">Get in touch</a>
+          <div class="nav-tools" hidden>
+            <button
+              class="plain find"
+              aria-label="Search portfolio"
+              aria-haspopup="dialog"
+              data-open="search"
+            >
+              <svg class="icon"><use href="#search-icon" /></svg>
+            </button>
+            <button class="plain menu" aria-label="Open menu" aria-haspopup="dialog" data-open="menu">
+              <svg class="icon"><use href="#hamburger" /></svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero. Edit the name, role, image and location here. Update the clock zone in app.js. -->
+      <section class="hero inset still" id="top" aria-label="Introduction">
+        <div class="scene" aria-hidden="true">
+          <img
+            class="landscape"
+            src="assets/cascades.webp"
+            width="1881"
+            height="836"
+            fetchpriority="high"
+            alt=""
+          />
+          <div class="haze"></div>
+        </div>
+        <div class="identity">
+          <h1>An Vo</h1>
+          <p>Software Engineer</p>
+        </div>
+        <div class="film-bar">
+          <div class="locale small">
+            <svg class="icon" aria-hidden="true"><use href="#globe" /></svg>
+            <span>Eugene, OR</span>
+            <span class="divide"></span>
+            <time class="local-time" aria-label="Local time in Eugene"></time>
+          </div>
+          <a class="explore circle" href="#about" aria-label="Scroll to About me">
+            <svg class="icon" aria-hidden="true"><use href="#down" /></svg>
+          </a>
+          <div class="film-buttons" hidden>
+            <button class="sound small" id="audio" aria-label="Ambient sound" aria-pressed="false">
+              <span class="wave" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+              <span class="audio-state">Sound off</span>
+            </button>
+            <button class="motion circle" id="motion" aria-label="Pause background motion">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="pause" d="M8.5 5v14M15.5 5v14" stroke-width="2.7" />
+                <path class="play" d="M7.5 4.7v14.6L19 12Z" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <span class="visually-hidden" id="audio-notice" aria-live="polite"></span>
+      </section>
+
+      <!-- About me. The portrait is an optimized copy of imgs/me.jpg. -->
+      <section class="inset about" id="about" aria-labelledby="about-title">
+        <div class="profile">
+          <h2 class="small" id="about-title">About Me</h2>
+          <img
+            loading="lazy"
+            decoding="async"
+            src="assets/an-vo.webp"
+            width="720"
+            height="960"
+            alt="An Vo"
+          />
+        </div>
+        <div>
+          <p class="statement">
+            I’m An, a computer science student at the University of Oregon with a minor in mathematics.
+          </p>
+          <p class="bio">
+            I work on systems programming and web applications. My projects range from parallelizing
+            Fourier transforms in C++ to building a check-in tool for families and caregivers.
+          </p>
+
+          <!-- Skills. Add or remove a group by editing one dt/dd pair. -->
+          <dl class="skills" id="skills">
+            <div>
+              <dt class="small">Languages</dt>
+              <dd>C, C++, Python, JavaScript, TypeScript, Rust, Assembly, SQL</dd>
+            </div>
+            <div>
+              <dt class="small">Web</dt>
+              <dd>HTML, CSS, React, Node.js, Next.js, Flask, FastAPI</dd>
+            </div>
+            <div>
+              <dt class="small">Computing</dt>
+              <dd>OpenMP, CUDA, MPI, PyTorch</dd>
+            </div>
+            <div>
+              <dt class="small">Data &amp; tools</dt>
+              <dd>PostgreSQL, SQLite, Snowflake, Git, Docker, Unix, Linux, Bash</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Experience. Copy a details block for a new role. The open attribute expands a role on load. -->
+      <section class="experience inset" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <div class="roles">
+          <!-- Computer Science Learning Assistant -->
+          <details open>
+            <summary>
+              <span class="role-title">Computer Science Learning Assistant</span>
+              <span class="role-org">
+                University of Oregon · College of Arts &amp; Sciences · Eugene, OR
+              </span>
+              <span class="role-dates">
+                <time datetime="2024-09">September 2024</time>
+                –
+                <time datetime="2026-06">June 2026</time>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
+            </summary>
+            <ul>
+              <li>
+                Held office hours for 100+ students, helping them debug C programs and resolve Unix
+                issues so they could complete their projects.
+              </li>
+              <li>Supported courses in C, Unix, Data Structures and Introductory Python.</li>
             </ul>
+          </details>
+
+          <!-- Mathematics Paper Marker -->
+          <details open>
+            <summary>
+              <span class="role-title">Mathematics Paper Marker</span>
+              <span class="role-org">
+                University of Oregon · College of Arts &amp; Sciences · Eugene, OR
+              </span>
+              <span class="role-dates">
+                <time datetime="2024-04">April 2024</time>
+                –
+                <time datetime="2025-06">June 2025</time>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
+            </summary>
+            <ul>
+              <li>
+                Graded weekly assignments for 100+ students with 100% accuracy across logical proofs and
+                calculations.
+              </li>
+              <li>Supported Calculus III, Discrete Math I and Elementary Statistics.</li>
+            </ul>
+          </details>
         </div>
-    </nav>
+      </section>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="hero-container">
-            <div class="hero-content fade-in">
-                <div class="hero-text-wrapper">
-                    <div class="hero-text">
-                        <h1 class="hero-title">Hello, my name is An.</h1>
-                        <p class="hero-subtitle">Computer Science student @ the University of Oregon. I'm currently interested in systems and software development.</p>
-                        <div class="hero-cta">
-                            <a href="#projects" class="btn-primary">View My Work</a>
-                            <a href="#contact" class="btn-secondary">Get In Touch</a>
-                        </div>
-                    </div>
-                    <div class="hero-image">
-                        <img src="imgs/me.jpg" alt="An Vo">
-                    </div>
-                </div>
-            </div>
+      <!-- Selected Work. Edit projects.js to change the tabs, descriptions, images, links and technology boxes. -->
+      <section class="work inset" id="projects" aria-labelledby="work-title">
+        <div class="work-bar">
+          <h2 id="work-title"><span id="work">Selected Work</span></h2>
+          <div class="work-nav" hidden>
+            <div class="tabs" role="tablist" aria-label="Featured projects"></div>
+            <button
+              class="index-switch"
+              aria-label="Show all projects"
+              aria-controls="project-index feature"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#list" /></svg>
+              <span>All projects</span>
+            </button>
+          </div>
         </div>
-        <div class="scroll-indicator">
-            <span>Scroll to Explore</span>
-            <div class="scroll-arrow"></div>
+        <div id="feature" role="tabpanel" tabindex="0" hidden>
+          <div class="covers" aria-hidden="true"></div>
+          <div class="feature-body" aria-live="polite" aria-atomic="true">
+            <span class="small project-kind"></span>
+            <h3></h3>
+            <p></p>
+            <button class="read-project underline" aria-haspopup="dialog">
+              View project
+              <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
+            </button>
+          </div>
+          <div class="slider" role="group" aria-label="Project navigation">
+            <span class="count small"></span>
+            <button class="prev circle" aria-label="Previous project">
+              <svg class="icon"><use href="#right" /></svg>
+            </button>
+            <button class="next circle" aria-label="Next project">
+              <svg class="icon"><use href="#right" /></svg>
+            </button>
+          </div>
         </div>
-    </section>
+        <!-- Full project index. The template is cloned once per project in app.js. -->
+        <div class="index-list" id="project-index" hidden></div>
+        <template id="index-entry">
+          <button aria-haspopup="dialog">
+            <span class="entry-name"></span>
+            <span class="index-type"></span>
+            <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
+          </button>
+        </template>
+        <!-- Keep these repository links available even if JavaScript is disabled. -->
+        <noscript>
+          <nav aria-label="Project repositories" class="repo-links">
+            <a class="underline" href="https://github.com/anvovn/chainagent">ChainAgent</a>
+            <a class="underline" href="https://github.com/anvovn/app4seniors">ElderCare Connect</a>
+            <a class="underline" href="https://github.com/anvovn/OpenMP_FFT">OpenMP FFT</a>
+            <a class="underline" href="https://github.com/anvovn/anvovn.github.io">Website</a>
+          </nav>
+        </noscript>
+      </section>
+    </main>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="section-container fade-in-section">
-            <h2 class="section-title about-header">Skills</h2>
-            <p class="skills-summary">Focused on systems programming and software development, working primarily in C/C++ and Python while building web interfaces with HTML, CSS, and JavaScript.</p>
-            <div class="skills-wheel-wrapper">
-                <div class="skills-wheel-zone">
-                <div class="skills-wheel">
-                    <div class="skill-card" style="--i:0">
-                        <span class="skill-card-name">Python</span>
-                        <span class="skill-card-type">Language</span>
-                    </div>
-                    <div class="skill-card" style="--i:1">
-                        <span class="skill-card-name">C / C++</span>
-                        <span class="skill-card-type">Language</span>
-                    </div>
-                    <div class="skill-card" style="--i:2">
-                        <span class="skill-card-name">JavaScript</span>
-                        <span class="skill-card-type">Language</span>
-                    </div>
-                    <div class="skill-card" style="--i:3">
-                        <span class="skill-card-name">HTML / CSS</span>
-                        <span class="skill-card-type">Web</span>
-                    </div>
-                    <div class="skill-card" style="--i:4">
-                        <span class="skill-card-name">Flask</span>
-                        <span class="skill-card-type">Framework</span>
-                    </div>
-                    <div class="skill-card" style="--i:5">
-                        <span class="skill-card-name">Docker</span>
-                        <span class="skill-card-type">Tool</span>
-                    </div>
-                    <div class="skill-card" style="--i:6">
-                        <span class="skill-card-name">Git</span>
-                        <span class="skill-card-type">Tool</span>
-                    </div>
-                    <div class="skill-card" style="--i:7">
-                        <span class="skill-card-name">SQL</span>
-                        <span class="skill-card-type">Language</span>
-                    </div>
-                    <div class="skill-card" style="--i:8">
-                        <span class="skill-card-name">TypeScript</span>
-                        <span class="skill-card-type">Language</span>
-                    </div>
-                    <div class="skill-card" style="--i:9">
-                        <span class="skill-card-name">React</span>
-                        <span class="skill-card-type">Framework</span>
-                    </div>
-                    <div class="skill-card" style="--i:10">
-                        <span class="skill-card-name">Bash</span>
-                        <span class="skill-card-type">Tool</span>
-                    </div>
-                    <div class="skill-card" style="--i:11">
-                        <span class="skill-card-name">Linux</span>
-                        <span class="skill-card-type">Tool</span>
-                    </div>
-                </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience-section">
-        <div class="section-container fade-in-section">
-            <h2 class="section-title">Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Teaching Assistant</h3>
-                            <span class="timeline-date">Sept 2024 - Present</span>
-                        </div>
-                        <p class="timeline-company">University of Oregon</p>
-                        <p class="timeline-description">TA'd for "C/Unix/Data Structures" and "Introductory Programming and Problem-Solving" courses. Helped students break down complex problems, debug code, and optimize solutions.</p>
-                        <div class="timeline-tags">
-                            <span class="tag">Teaching</span>
-                            <span class="tag">Mentoring</span>
-                            <span class="tag">Problem Solving</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Mathematics Paper Marker</h3>
-                            <span class="timeline-date">March 2024 - June 2025</span>
-                        </div>
-                        <p class="timeline-company">University of Oregon</p>
-                        <p class="timeline-description">Graded homework assignments for Calculus III, Discrete Math I, and Statistics I, ensuring accuracy and providing constructive feedback to students.</p>
-                        <div class="timeline-tags">
-                            <span class="tag">Mathematics</span>
-                            <span class="tag">Analysis</span>
-                            <span class="tag">Education</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="projects-section">
-        <div class="projects-header fade-in-section">
-            <h2 class="projects-title">Projects</h2>
-        </div>
-
-        <a href="https://github.com/anvovn/chainagent" target="_blank" class="project-row fade-in-section">
-            <div class="project-row-left">
-                <p class="project-row-desc">An AI agent for storefront owners to streamline shopify processes</p>
-                <div class="project-row-tags"><span>Next.js</span><span>FastAPI</span><span>React</span><span>TS + JSX</span><span>Python</span><span>Gemini</span><span>ElevenLabs</span><span>Snowflake</span><span>Shopify</span><span>Twilio/SendGrid</span></div>
-            </div>
-            <div class="project-row-img">
-                <img src="imgs/chainagent.png" alt="chainagent">
-            </div>
-            <div class="project-row-name">
-                <h2>Chain Agent</h2>
-            </div>
-        </a>
-
-        <a href="https://github.com/anvovn/app4seniors" target="_blank" class="project-row fade-in-section">
-            <div class="project-row-left">
-                <p class="project-row-desc">An app for family members to monitor their elderly loved ones</p>
-                <div class="project-row-tags"><span>Node.js</span><span>PostgreSQL</span><span>HTML/CSS</span><span>JS</span></div>
-            </div>
-            <div class="project-row-img">
-                <img src="imgs/eldercare.png" alt="eldercare">
-            </div>
-            <div class="project-row-name">
-                <h2>Eldercare</h2>
-            </div>
-        </a>
-
-        <a href="https://github.com/anvovn/uoregon-cs431531-f25-group" target="_blank" class="project-row fade-in-section">
-            <div class="project-row-left">
-                <p class="project-row-desc">Parallelization of various FFT algorithms using the OpenMP library.</p>
-                <div class="project-row-tags"><span>C++</span><span>OpenMP</span><span>Bash</span></div>
-            </div>
-            <div class="project-row-img">
-                <img src="imgs/fft.png" alt="Parallelized FFT">
-            </div>
-            <div class="project-row-name">
-                <h2>Parallel FFT</h2>
-            </div>
-        </a>
-
-        <a href="https://github.com/anvovn/anvovn.github.io" target="_blank" class="project-row fade-in-section">
-            <div class="project-row-left">
-                <p class="project-row-desc">A simple and intuitive personal portfolio.</p>
-                <div class="project-row-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
-            </div>
-            <div class="project-row-img">
-                <img src="imgs/website.png" alt="Personal Website">
-            </div>
-            <div class="project-row-name">
-                <h2>Website</h2>
-            </div>
-        </a>
-
-        <div class="project-row project-row--muted fade-in-section">
-            <div class="project-row-left">
-                <p class="project-row-desc">More in the works...</p>
-            </div>
-            <div class="project-row-img"></div>
-            <div class="project-row-name">
-                <h2>Coming Soon</h2>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="section-container fade-in-section">
-            <h2 class="section-title">Get In Touch</h2>
-            <p class="contact-text">Interested in collaborating or learning more about my work? Feel free to reach out.
-            </p>
-            <div class="contact-social-links">
-                <a href="https://www.linkedin.com/in/an-vo-225675237/" target=_blank class="social-icon" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://github.com/anvovn" target=_blank class="social-icon" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.instagram.com/anvovn/" target=_blank class="social-icon" aria-label="X">
-                    <i class="fab fa-instagram"></i>
-                </a>
-            </div>
-            <div class="contact-cta">
-                <a href="mailto:your.email@example.com" class="btn-primary">Email Me</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <p>&copy; 2026 An Vo. All rights reserved.</p>
-            <div class="footer-links">
-                <!-- <a href="#" class="footer-link">LinkedIn</a>
-                <a href="#" class="footer-link">GitHub</a>
-                <a href="#" class="footer-link">Twitter</a> -->
-            </div>
-        </div>
+    <!-- Contact and footer. These are the public links shown to visitors. -->
+    <footer class="inset" id="contact">
+      <div class="contact-row">
+        <h2>Get in touch</h2>
+        <nav class="social" aria-label="Social profiles">
+          <a
+            class="text-link"
+            href="https://www.linkedin.com/in/anvo05/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            LinkedIn
+          </a>
+          <a
+            class="text-link"
+            href="https://github.com/anvovn"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            GitHub
+          </a>
+          <a
+            class="text-link"
+            href="https://www.instagram.com/anvovn/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Instagram
+          </a>
+        </nav>
+      </div>
+      <div class="colophon">
+        <a class="site-name" href="#home" aria-label="An Vo, home">An Vo</a>
+        <span>© 2026</span>
+        <a href="#home" class="text-link">Back to top</a>
+      </div>
     </footer>
 
-</body>
-</html>
+    <!-- Expanded navigation. Project shortcuts are populated from projects.js. -->
+    <dialog id="menu" aria-labelledby="menu-heading" class="sheet">
+      <div class="panel-top">
+        <h2 class="small" id="menu-heading">Navigation</h2>
+        <button class="plain dismiss" aria-label="Close menu" autofocus>
+          <svg class="icon"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="menu-body">
+        <nav aria-label="All sections">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Selected Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="menu-projects">
+          <h3 class="small">Projects</h3>
+        </div>
+      </div>
+    </dialog>
 
+    <!-- Search. Project text, technology names and section links are indexed in app.js. -->
+    <dialog id="search" aria-labelledby="search-heading" class="sheet">
+      <div class="panel-top">
+        <h2 class="small" id="search-heading">Portfolio search</h2>
+        <button class="plain dismiss" aria-label="Close search">
+          <svg class="icon"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="search-field">
+        <svg class="icon" aria-hidden="true"><use href="#search-icon" /></svg>
+        <input
+          type="search"
+          id="query"
+          aria-label="Search projects and pages"
+          placeholder="Search projects and pages"
+          autocomplete="off"
+          autofocus
+        />
+      </div>
+      <div id="hits" class="hits"></div>
+      <div id="result-status" class="visually-hidden" role="status"></div>
+    </dialog>
+
+    <!-- View project. Every project uses this same detail panel. -->
+    <dialog class="details-panel" id="project" aria-labelledby="project-name">
+      <div class="panel-top">
+        <span class="small">Selected Work</span>
+        <button class="plain dismiss" aria-label="Close project" autofocus>
+          <svg class="icon"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="project-details">
+        <div class="project-title">
+          <span class="small"></span>
+          <h2 id="project-name"></h2>
+        </div>
+        <img class="detail-image" alt="" hidden />
+        <p class="lead"></p>
+        <p class="story"></p>
+        <!-- These small boxes are rendered from the selected project's tools array. -->
+        <div class="tech">
+          <h3 class="small" id="tools-title">Tools &amp; technologies</h3>
+          <ul class="tech-list" aria-labelledby="tools-title"></ul>
+        </div>
+        <a class="source-link underline" rel="noopener noreferrer" target="_blank" hidden>
+          View on GitHub
+        </a>
+        <!-- Interactive examples for the two additional projects in the index. -->
+        <div id="music-demo" class="demo" hidden>
+          <h3>Build a major scale</h3>
+          <label for="tonic">Starting note</label>
+          <select id="tonic">
+            <option>C</option>
+            <option>G</option>
+            <option>D</option>
+            <option>A</option>
+            <option>E</option>
+            <option>B</option>
+            <option>F</option>
+          </select>
+          <ol class="scale-notes" aria-live="polite" aria-label="Major scale"></ol>
+          <p>
+            From the starting note, move up by two whole steps, a half step, three whole steps and a
+            final half step.
+          </p>
+        </div>
+        <div id="experiment" class="demo" hidden>
+          <p>Choose a route to highlight it. The graph runs from A on the left to F on the right.</p>
+          <svg
+            id="network"
+            viewBox="0 0 480 218"
+            role="img"
+            aria-label="Directed graph from A through B, C, D and E to F."
+          ></svg>
+          <div class="experiment-nav">
+            <button class="prev circle" aria-label="Previous route">
+              <svg class="icon"><use href="#right" /></svg>
+            </button>
+            <div role="status" class="path-status"></div>
+            <button class="next circle" aria-label="Next route">
+              <svg class="icon"><use href="#right" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="follow">
+          <span class="small">Next project</span>
+          <button class="underline"></button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
