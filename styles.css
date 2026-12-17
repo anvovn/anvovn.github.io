@@ -218,22 +218,27 @@ select:focus-visible,
   border-color: var(--cream);
 }
 
-/* The transparent masthead becomes a solid navigation bar as the landscape leaves the viewport. */
+/* Frosted navigation darkens over the lighter sections as the page scrolls. */
 .masthead {
   position: fixed;
   inset: 0 0 auto;
   z-index: 5;
   color: var(--cream);
-  background: transparent;
-  border-bottom: 1px solid rgb(247 242 229/0.27);
-  transition:
-    background-color 0.35s,
-    border-color 0.35s,
-    color 0.35s;
+  background-color: var(--mocha);
+  border-bottom: 1px solid var(--light-rule);
+  box-shadow: 0 4px 18px rgb(50 35 28 / 0.09);
+  transition: background-color 0.35s;
 }
-.masthead.scrolled {
-  background: var(--mocha);
-  border-color: var(--light-rule);
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .masthead {
+    background-color: color-mix(in srgb, var(--mocha) 28%, transparent);
+    background-image: linear-gradient(115deg, rgb(255 255 255 / 0.08), transparent 65%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .masthead.scrolled {
+    background-color: color-mix(in srgb, var(--mocha) 74%, transparent);
+  }
 }
 .bar,
 .nav,
@@ -564,16 +569,16 @@ h1 {
 
 /* EXPERIENCE — The plus icon turns into a close icon for each expanded role. */
 .experience {
-  background: var(--mocha);
-  color: var(--cream);
+  background: var(--latte);
+  color: #000;
   padding-block: clamp(54px, 6.5vw, 144px) clamp(68px, 7vw, 150px);
 }
 .roles {
   margin-top: clamp(34px, 4vw, 92px);
-  border-bottom: 1px solid var(--light-rule);
+  border-bottom: 1px solid var(--mocha);
 }
 details {
-  border-top: 1px solid var(--light-rule);
+  border-top: 1px solid var(--mocha);
 }
 summary {
   display: grid;
@@ -595,7 +600,7 @@ summary::-webkit-details-marker {
 }
 .role-org {
   grid-area: 2/1;
-  color: var(--latte);
+  color: inherit;
   font-size: clamp(1rem, 1.32vw, 1.8rem);
 }
 .role-dates {
@@ -608,9 +613,8 @@ summary .icon {
   justify-self: end;
   transition: transform 0.3s var(--ease);
 }
-summary:hover .role-title,
-summary:hover .icon {
-  color: #d7ddba;
+.experience summary:hover {
+  color: var(--mocha);
 }
 details[open] .icon {
   transform: rotate(45deg);
@@ -630,7 +634,7 @@ details li + li {
   margin-top: 0.45em;
 }
 details li::marker {
-  color: #c2cba1;
+  color: currentColor;
 }
 
 /* SELECTED WORK — Edit the active and inactive project tabs here. */
