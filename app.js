@@ -44,98 +44,97 @@ setMotion(!reducedMotion.matches);
 reducedMotion.addEventListener("change", (e) => setMotion(!e.matches));
 motionButton.onclick = () => setMotion(hero.classList.contains("still"));
 
-// AMBIENT SOUND — Synthesize wind and a quiet chord only after the visitor opts in.
-const audioButton = $("#audio");
-let context,
-  volume,
-  soundOn = false,
-  heroVisible = true,
-  suspensionTimer;
-function createAmbience() {
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  context = new AudioContext();
-  volume = context.createGain();
-  volume.gain.value = 0;
-  volume.connect(context.destination);
+// Only pause the animation when the hero scrolls out of view.
+new IntersectionObserver(([entry]) => {
+  hero.classList.toggle("offstage", !entry.isIntersecting);
+}).observe(hero);
 
-  function swell(target, hz, depth) {
-    const source = context.createOscillator(),
-      amount = context.createGain();
-    source.frequency.value = hz;
-    amount.gain.value = depth;
-    source.connect(amount).connect(target);
-    source.start();
+// BACKGROUND MUSIC — Wait for the visitor to turn sound on.
+const music = $("#lofi");
+const audioButton = $("#audio");
+const audioNotice = $("#audio-notice");
+let soundOn = false;
+music.volume = 0.45;
+
+function setSound(enabled) {
+  soundOn = enabled;
+  audioButton.setAttribute("aria-pressed", String(enabled));
+  $(".audio-state").textContent = enabled ? "Sound on" : "Sound off";
+}
+
+function syncAudio() {
+  if (!soundOn || document.hidden || $("dialog[open]")) {
+    if (!music.paused) music.pause();
+    return;
   }
-  const wind = context.createBuffer(2, context.sampleRate * 7, context.sampleRate);
-  for (let channel = 0; channel < 2; channel++) {
-    const samples = wind.getChannelData(channel);
-    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-  }
-  const air = context.createBufferSource(),
-    low = context.createBiquadFilter(),
-    windLevel = context.createGain();
-  air.buffer = wind;
-  air.loop = true;
-  low.type = "lowpass";
-  low.frequency.value = 580;
-  low.Q.value = -0.5;
-  swell(low.frequency, 0.049, 270);
-  windLevel.gain.value = 0.24;
-  swell(windLevel.gain, 0.076, 0.082);
-  air.connect(low).connect(windLevel).connect(volume);
-  air.start();
-  [
-    [110, 0.052, 0.041],
-    [164.81, 0.023, 0.073],
-    [220.18, 0.016, 0.053],
-    [293.66, 0.009, 0.059],
-    [329.63, 0.008, 0.11],
-  ].forEach(([pitch, gain, speed]) => {
-    const osc = context.createOscillator(),
-      amp = context.createGain();
-    osc.frequency.value = pitch;
-    amp.gain.value = gain;
-    swell(amp.gain, speed, gain * 0.85);
-    osc.connect(amp).connect(volume);
-    osc.start();
+  music.play().catch((error) => {
+    // Pausing while the track is loading cancels the pending play request.
+    if (error.name === "AbortError") return;
+    setSound(false);
+    audioNotice.textContent = "Music couldn't play. Try turning sound on again.";
   });
 }
-function syncAudio() {
-  if (!context) return;
-  const audible = soundOn && heroVisible && !document.hidden && !$("dialog[open]");
-  clearTimeout(suspensionTimer);
-  if (audible) context.resume().catch(disableAudio);
-  volume.gain.cancelScheduledValues(context.currentTime);
-  volume.gain.setTargetAtTime(audible ? 0.86 : 0, context.currentTime, audible ? 0.32 : 0.07);
-  if (!audible) suspensionTimer = setTimeout(() => context.suspend().catch(() => {}), 500);
-}
-function disableAudio() {
-  soundOn = false;
-  audioButton.hidden = true;
-  $("#audio-notice").textContent = "This browser cannot play ambient sound.";
-}
+
 audioButton.addEventListener("click", () => {
-  try {
-    if (!context) createAmbience();
-    soundOn = !soundOn;
-    audioButton.setAttribute("aria-pressed", String(soundOn));
-    $(".audio-state").textContent = soundOn ? "Sound on" : "Sound off";
-    syncAudio();
-  } catch {
-    disableAudio();
-  }
+  audioNotice.textContent = "";
+  setSound(!soundOn);
+  syncAudio();
 });
-new IntersectionObserver(
-  ([entry]) => {
-    heroVisible = entry.isIntersecting;
-    hero.classList.toggle("offstage", !heroVisible);
-    syncAudio();
-  },
-  { threshold: 0 },
-).observe(hero);
 document.addEventListener("visibilitychange", syncAudio);
 
-// PROJECT ARTWORK — Procedural wireframe for the OpenMP and graph projects.
+// EXPERIENCE — Ongoing roles come first, then the latest end and start dates.
+const timeline = $("#roles");
+const roles = $$(".roles > li");
+function roleDates(role) {
+  const [start, end] = $$("time", role);
+  return (end?.dateTime || "present") + start.dateTime;
+}
+roles.sort((a, b) => roleDates(b).localeCompare(roleDates(a)));
+timeline.append(...roles);
+
+const roleDialog = $("#role-panel");
+function openRole(role) {
+  $("#role-name").textContent = $("h3", role).textContent;
+  for (const selector of [".role-dates", ".role-org", ".responsibilities"]) {
+    const copy = $(selector, role).cloneNode(true);
+    copy.hidden = false;
+    $(selector, roleDialog).replaceWith(copy);
+  }
+  const next = roles[(roles.indexOf(role) + 1) % roles.length];
+  const follow = $(".follow", roleDialog);
+  follow.hidden = roles.length < 2;
+  $("button", follow).textContent = $("h3", next).textContent;
+  $("button", follow).onclick = () => openRole(next);
+  openDetails(roleDialog);
+}
+
+for (const role of roles) {
+  const button = $("#role-action").content.firstElementChild.cloneNode(true);
+  button.setAttribute("aria-label", "View responsibilities for " + $("h3", role).textContent);
+  button.addEventListener("click", () => openRole(role));
+  $(".role-card", role).append(button);
+  $(".responsibilities", role).hidden = true;
+}
+
+const timelineNav = $(".timeline-nav");
+const newer = $(".prev", timelineNav);
+const older = $(".next", timelineNav);
+function updateTimeline() {
+  const limit = timeline.scrollWidth - timeline.clientWidth;
+  timelineNav.hidden = limit <= 1;
+  newer.disabled = timeline.scrollLeft <= 1;
+  older.disabled = timeline.scrollLeft >= limit - 1;
+}
+function moveTimeline(direction) {
+  const step = roles[1].offsetLeft - roles[0].offsetLeft;
+  timeline.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? "auto" : "smooth" });
+}
+newer.onclick = () => moveTimeline(-1);
+older.onclick = () => moveTimeline(1);
+timeline.addEventListener("scroll", updateTimeline, { passive: true });
+new ResizeObserver(updateTimeline).observe(timeline);
+
+// PROJECT ARTWORK — Procedural wireframe for the OpenMP project.
 function drawField(canvas) {
   const bounds = { width: canvas.clientWidth, height: canvas.clientHeight };
   if (!bounds.width) return;
@@ -333,10 +332,10 @@ feature.addEventListener(
 
 // VIEW PROJECT — Update the reusable panel and rebuild the technology boxes on each open.
 const projectDialog = $("#project");
-const nextButton = $(".follow button");
+const nextButton = $(".follow button", projectDialog);
 function openProject(project) {
   $("#project-name").textContent = project.name;
-  $(".project-title .small").textContent = project.type;
+  $(".detail-title .small", projectDialog).textContent = project.type;
   const image = $(".detail-image");
   image.hidden = project.cover === "terrain";
   if (!image.hidden) image.src = project.cover;
@@ -356,131 +355,11 @@ function openProject(project) {
   if (project.source) source.href = project.source;
   else source.removeAttribute("href");
 
-  $("#experiment").hidden = project.demo !== "graph";
-  $("#music-demo").hidden = project.demo !== "music";
-  if (project.demo === "graph") showRoute(0);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   nextButton.textContent = next.headline || next.name;
   nextButton.onclick = () => openProject(next);
-  openPanel(projectDialog);
-  projectDialog.scrollTop = 0;
-  $(".dismiss", projectDialog).focus({ preventScroll: true });
+  openDetails(projectDialog);
 }
-
-// MUSIC THEORY EXAMPLE — Display the seven scale degrees and the returning tonic.
-const scales = {
-  C: "C D E F G A B C",
-  G: "G A B C D E F♯ G",
-  D: "D E F♯ G A B C♯ D",
-  A: "A B C♯ D E F♯ G♯ A",
-  E: "E F♯ G♯ A B C♯ D♯ E",
-  B: "B C♯ D♯ E F♯ G♯ A♯ B",
-  F: "F G A B♭ C D E F",
-};
-function renderScale() {
-  const notes = scales[$("#tonic").value].split(" ");
-  $(".scale-notes").replaceChildren(
-    ...notes.map((note) => {
-      const item = document.createElement("li");
-      item.textContent = note;
-      return item;
-    }),
-  );
-}
-$("#tonic").addEventListener("change", renderScale);
-renderScale();
-
-// GRAPH PATHS EXAMPLE — Enumerate the paths in this small graph for the route controls.
-// Each row of outgoing edges is already in topological order.
-const vertices = ["A", "B", "C", "D", "E", "F"];
-const edges = [[1, 2], [3, 4, 5], [4], [5], [5], []];
-const points = [
-  [40, 109],
-  [174, 47],
-  [174, 171],
-  [306, 47],
-  [306, 171],
-  [440, 109],
-];
-const routes = [];
-function visit(node, path) {
-  const here = [...path, node];
-  if (node === vertices.length - 1) routes.push(here);
-  else edges[node].forEach((next) => visit(next, here));
-}
-visit(0, []);
-const longest = Math.max(...routes.map((route) => route.length));
-const tied = routes.filter((route) => route.length === longest).length;
-$("#experiment p").textContent =
-  "There are " +
-  routes.length +
-  " routes from A to F. The " +
-  tied +
-  " longest each have " +
-  (longest - 1) +
-  " edges. Step through them from left to right.";
-let route = 0;
-function showRoute(i) {
-  route = (i + routes.length) % routes.length;
-  const path = routes[route];
-  const tags = [];
-  edges.forEach((targets, a) =>
-    targets.forEach((b) => {
-      const [x, y] = points[a],
-        [u, v] = points[b];
-      const lit = path.some((vertex, k) => vertex === a && path[k + 1] === b);
-      tags.push(
-        '<line x1="' +
-          x +
-          '" y1="' +
-          y +
-          '" x2="' +
-          u +
-          '" y2="' +
-          v +
-          '" stroke="' +
-          (lit ? "#f6e3b1" : "#879276") +
-          '" stroke-width="' +
-          (lit ? 3 : 1.4) +
-          '"/>',
-      );
-    }),
-  );
-  points.forEach(([x, y], j) => {
-    const active = path.includes(j);
-    tags.push(
-      '<circle cx="' +
-        x +
-        '" cy="' +
-        y +
-        '" r="20" stroke="#f7f2e5" stroke-width="1.5" fill="' +
-        (active ? "#f6e3b1" : "#38452f") +
-        '"/>',
-      '<text x="' +
-        x +
-        '" y="' +
-        (y + 6) +
-        '" fill="' +
-        (active ? "#32231c" : "#f7f2e5") +
-        '" text-anchor="middle" font-size="18">' +
-        vertices[j] +
-        "</text>",
-    );
-  });
-  $("#network").innerHTML = tags.join("");
-  const description = path.map((n) => vertices[n]).join(" – ");
-  $(".path-status").innerHTML =
-    description +
-    "<span>Route " +
-    (route + 1) +
-    " of " +
-    routes.length +
-    " · " +
-    (path.length - 1) +
-    " edges</span>";
-}
-$("#experiment .prev").onclick = () => showRoute(route - 1);
-$("#experiment .next").onclick = () => showRoute(route + 1);
 
 // SEARCH — Match project names, descriptions, technology boxes and section text.
 const query = $("#query");
@@ -555,6 +434,11 @@ hits.addEventListener("keydown", (event) => {
 });
 
 // DIALOGS — Native dialogs handle focus and Escape. Ctrl/Command + K opens search.
+function openDetails(dialog) {
+  openPanel(dialog);
+  dialog.scrollTop = 0;
+  $(".dismiss", dialog).focus({ preventScroll: true });
+}
 function openPanel(dialog) {
   if (dialog.open) return;
   if (dialog.id === "search") {

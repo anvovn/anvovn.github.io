@@ -9,8 +9,8 @@
 | [index.html](index.html)   | Name, role, location, About Me, skills, Experience and social links. Search for each section’s HTML comment.  |
 | [projects.js](projects.js) | Project order, descriptions, covers, repository links and the technology boxes.                               |
 | [styles.css](styles.css)   | The color palette and spacing are in `:root`. Section comments identify each layout and the responsive rules. |
-| [app.js](app.js)           | Clock, ambient sound, project tabs, detail panels, demos, menu and search.                                    |
-| [assets](assets/)          | Optimized photos, cover images, favicon, fonts and font licenses.                                             |
+| [app.js](app.js)           | Clock, music playback, project tabs, detail panels, menu and search.                                         |
+| [assets](assets/)          | Lo-fi music loop (`lofi.mp3`), photos, cover images, favicon, fonts and font licenses.                        |
 
 ### Adding a project
 
@@ -20,7 +20,7 @@ Add a short `tab` label and a one-sentence `short` description to feature it in 
 
 ### Adding a role
 
-In [index.html](index.html), find the Experience comment and copy one `<details>` block. Edit the title, employer, dates, `datetime` attributes and bullet points. The `open` attribute shows the responsibilities on page load.
+In [index.html](index.html), copy a top-level `<li>` inside `#roles`. Update the title, employer, dates, `datetime` values and responsibility bullets. Use `YYYY-MM` for dates. For an ongoing role, replace the second `<time>` element with the word Present. The timeline puts ongoing roles first, then sorts by end date and start date, newest first.
 
 ## Local preview
 

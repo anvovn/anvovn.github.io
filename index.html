@@ -88,7 +88,7 @@
         <div class="scene" aria-hidden="true">
           <img
             class="landscape"
-            src="assets/cascades.webp"
+            src="assets/portland.jpg"
             width="1881"
             height="836"
             fetchpriority="high"
@@ -103,7 +103,7 @@
         <div class="film-bar">
           <div class="locale small">
             <svg class="icon" aria-hidden="true"><use href="#globe" /></svg>
-            <span>Eugene, OR</span>
+            <span>Portland, OR</span>
             <span class="divide"></span>
             <time class="local-time" aria-label="Local time in Eugene"></time>
           </div>
@@ -111,7 +111,7 @@
             <svg class="icon" aria-hidden="true"><use href="#down" /></svg>
           </a>
           <div class="film-buttons" hidden>
-            <button class="sound small" id="audio" aria-label="Ambient sound" aria-pressed="false">
+            <button class="sound small" id="audio" aria-label="Lo-fi music" aria-pressed="false">
               <span class="wave" aria-hidden="true">
                 <i></i>
                 <i></i>
@@ -133,6 +133,7 @@
             </button>
           </div>
         </div>
+        <audio id="lofi" src="assets/lofi.mp3" preload="none" loop></audio>
         <span class="visually-hidden" id="audio-notice" aria-live="polite"></span>
       </section>
 
@@ -151,85 +152,122 @@
         </div>
         <div>
           <p class="statement">
-            I’m An, a computer science student at the University of Oregon with a minor in mathematics.
+            I’m An, a CS student at the University of Oregon with a minor in mathematics.
           </p>
           <p class="bio">
-            I work on systems programming and web applications. My projects range from parallelizing
-            Fourier transforms in C++ to building a check-in tool for families and caregivers.
+            Throughout my time at University, I've gotten to work on a variety of full-stack development projects in Agile team environments
+            such as caregiver and music theory applications, as well as systems and HPC programming.
           </p>
 
           <!-- Skills. Add or remove a group by editing one dt/dd pair. -->
           <dl class="skills" id="skills">
             <div>
               <dt class="small">Languages</dt>
-              <dd>C, C++, Python, JavaScript, TypeScript, Rust, Assembly, SQL</dd>
+              <dd>C/C++, Python, JavaScript, Rust, Assembly, SQL</dd>
             </div>
             <div>
-              <dt class="small">Web</dt>
-              <dd>HTML, CSS, React, Node.js, Next.js, Flask, FastAPI</dd>
+              <dt class="small">Libraries</dt>
+              <dd>React, PyTorch, OpenMP, CUDA, MPI</dd>
             </div>
             <div>
-              <dt class="small">Computing</dt>
-              <dd>OpenMP, CUDA, MPI, PyTorch</dd>
+              <dt class="small">Frameworks &amp; Runtimes</dt>
+              <dd>Node.js, Next.js, Flask, FastAPI</dd>
             </div>
             <div>
-              <dt class="small">Data &amp; tools</dt>
-              <dd>PostgreSQL, SQLite, Snowflake, Git, Docker, Unix, Linux, Bash</dd>
+              <dt class="small">Data</dt>
+              <dd>PostgreSQL, SQLite3, Snowflake</dd>
+            </div>
+            <div>
+              <dt class="small">AI Tools &amp; Technologies</dt>
+              <dd>Claude Code, Codex, Gemini, Copilot, Git, Docker, Makefile, Unix/Linux, LaTeX</dd>
             </div>
           </dl>
         </div>
       </section>
 
-      <!-- Experience. Copy a details block for a new role. The open attribute expands a role on load. -->
+      <!-- Experience. Copy a top-level list item for each role, newest first. -->
       <section class="experience inset" id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
-        <div class="roles">
-          <!-- Computer Science Learning Assistant -->
-          <details>
-            <summary>
-              <span class="role-title">Computer Science Learning Assistant</span>
-              <span class="role-org">
-                University of Oregon · College of Arts &amp; Sciences · Eugene, OR
-              </span>
-              <span class="role-dates">
-                <time datetime="2024-09">September 2024</time>
-                –
-                <time datetime="2026-06">June 2026</time>
-              </span>
-              <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
-            </summary>
-            <ul>
-              <li>
-                Held office hours for 100+ students, helping them debug C programs and resolve Unix
-                issues so they could complete their projects.
-              </li>
-              <li>Supported courses in C, Unix, Data Structures and Introductory Python.</li>
-            </ul>
-          </details>
-
-          <!-- Mathematics Paper Marker -->
-          <details>
-            <summary>
-              <span class="role-title">Mathematics Paper Marker</span>
-              <span class="role-org">
-                University of Oregon · College of Arts &amp; Sciences · Eugene, OR
-              </span>
-              <span class="role-dates">
-                <time datetime="2024-04">April 2024</time>
-                –
-                <time datetime="2025-06">June 2025</time>
-              </span>
-              <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
-            </summary>
-            <ul>
-              <li>
-                Graded weekly assignments for 100+ students with 100% accuracy across logical proofs and
-                calculations.
-              </li>
-              <li>Supported Calculus III, Discrete Math I and Elementary Statistics.</li>
-            </ul>
-          </details>
+        <div class="experience-bar">
+          <h2 id="experience-title">Experience</h2>
+          <div class="timeline-nav" role="group" aria-label="Experience timeline" hidden>
+            <button class="prev circle" aria-label="Newer experience" aria-controls="roles">
+              <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+            </button>
+            <button class="next circle" aria-label="Older experience" aria-controls="roles">
+              <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
+            </button>
+          </div>
         </div>
+        <ol class="roles" id="roles">
+          <li>
+            <p class="role-dates small">
+              <time datetime="2027-09">Fall 2027</time>
+            </p>
+            <div class="role-card">
+              <h3>Software Engineer</h3>
+              <p class="role-org">
+                Deloitte
+                <span>Full-Time · Austin, TX</span>
+              </p>
+              <ul class="responsibilities">
+                <li>
+                  Analyst (Entry Level)
+                </li>
+                <li>
+                  Incoming Fall 2027
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="role-dates small">
+              <time datetime="2024-09">September 2024</time>
+              –
+              <time datetime="2026-06">June 2026</time>
+            </p>
+            <div class="role-card">
+              <h3>Computer Science Learning Assistant</h3>
+              <p class="role-org">
+                University of Oregon
+                <span>Part-Time · Eugene, OR</span>
+              </p>
+              <ul class="responsibilities">
+                <li>
+                  Held office hours for 100+ students, helping them debug C programs and resolve Unix
+                  issues so they could complete their projects.
+                </li>
+                <li>Supported courses in C, Unix, Data Structures and Introductory Python.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <p class="role-dates small">
+              <time datetime="2024-04">April 2024</time>
+              –
+              <time datetime="2025-06">June 2025</time>
+            </p>
+            <div class="role-card">
+              <h3>Mathematics Paper Marker</h3>
+              <p class="role-org">
+                University of Oregon
+                <span>Part-Time · Eugene, OR</span>
+              </p>
+              <ul class="responsibilities">
+                <li>
+                  Graded weekly assignments for 100+ students with 100% accuracy across logical proofs
+                  and calculations.
+                </li>
+                <li>Supported Calculus III, Discrete Math I and Elementary Statistics.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+        <template id="role-action">
+          <button class="underline" aria-haspopup="dialog" aria-controls="role-panel">
+            View responsibilities
+            <svg class="icon" aria-hidden="true"><use href="#plus" /></svg>
+          </button>
+        </template>
       </section>
 
       <!-- Selected Work. Edit projects.js to change the tabs, descriptions, images, links and technology boxes. -->
@@ -293,7 +331,7 @@
     <!-- Contact and footer. These are the public links shown to visitors. -->
     <footer class="inset" id="contact">
       <div class="contact-row">
-        <h2>Get in touch</h2>
+        <h2>Let's Connect</h2>
         <nav class="social" aria-label="Social profiles">
           <a
             class="text-link"
@@ -313,7 +351,7 @@
           </a>
           <a
             class="text-link"
-            href="https://www.instagram.com/anvovn/"
+            href="https://www.instagram.com/anvo01/"
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -322,8 +360,7 @@
         </nav>
       </div>
       <div class="colophon">
-        <a class="site-name" href="#home" aria-label="An Vo, home">An Vo</a>
-        <span>© 2026</span>
+        <span>© 2026 An Vo. All Rights Reserved.</span>
         <a href="#home" class="text-link">Back to top</a>
       </div>
     </footer>
@@ -374,7 +411,29 @@
       <div id="result-status" class="visually-hidden" role="status"></div>
     </dialog>
 
-    <!-- View project. Every project uses this same detail panel. -->
+    <!-- Experience and Selected Work share the same panel layout and animation. -->
+    <dialog class="details-panel" id="role-panel" aria-labelledby="role-name">
+      <div class="panel-top">
+        <span class="small">Experience</span>
+        <button class="plain dismiss" aria-label="Close experience" autofocus>
+          <svg class="icon"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-title">
+          <p class="role-dates small"></p>
+          <h2 id="role-name"></h2>
+        </div>
+        <p class="role-org"></p>
+        <h3 class="small">Responsibilities</h3>
+        <ul class="responsibilities"></ul>
+        <div class="follow">
+          <span class="small">Next role</span>
+          <button class="underline"></button>
+        </div>
+      </div>
+    </dialog>
+
     <dialog class="details-panel" id="project" aria-labelledby="project-name">
       <div class="panel-top">
         <span class="small">Selected Work</span>
@@ -382,8 +441,8 @@
           <svg class="icon"><use href="#close" /></svg>
         </button>
       </div>
-      <div class="project-details">
-        <div class="project-title">
+      <div class="detail-body">
+        <div class="detail-title">
           <span class="small"></span>
           <h2 id="project-name"></h2>
         </div>
@@ -398,43 +457,6 @@
         <a class="source-link underline" rel="noopener noreferrer" target="_blank" hidden>
           View on GitHub
         </a>
-        <!-- Interactive examples for the two additional projects in the index. -->
-        <div id="music-demo" class="demo" hidden>
-          <h3>Build a major scale</h3>
-          <label for="tonic">Starting note</label>
-          <select id="tonic">
-            <option>C</option>
-            <option>G</option>
-            <option>D</option>
-            <option>A</option>
-            <option>E</option>
-            <option>B</option>
-            <option>F</option>
-          </select>
-          <ol class="scale-notes" aria-live="polite" aria-label="Major scale"></ol>
-          <p>
-            From the starting note, move up by two whole steps, a half step, three whole steps and a
-            final half step.
-          </p>
-        </div>
-        <div id="experiment" class="demo" hidden>
-          <p>Choose a route to highlight it. The graph runs from A on the left to F on the right.</p>
-          <svg
-            id="network"
-            viewBox="0 0 480 218"
-            role="img"
-            aria-label="Directed graph from A through B, C, D and E to F."
-          ></svg>
-          <div class="experiment-nav">
-            <button class="prev circle" aria-label="Previous route">
-              <svg class="icon"><use href="#right" /></svg>
-            </button>
-            <div role="status" class="path-status"></div>
-            <button class="next circle" aria-label="Next route">
-              <svg class="icon"><use href="#right" /></svg>
-            </button>
-          </div>
-        </div>
         <div class="follow">
           <span class="small">Next project</span>
           <button class="underline"></button>

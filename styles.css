@@ -18,13 +18,14 @@
   --coffee: #593e30;
   --latte: #e8dcd0;
   --light-rule: rgb(247 242 229 / 0.28);
-  --green: #515e40;
-  --fern: #38452f;
+  --green: #324426;
   --sub: #645e50;
   --rule: rgb(56 39 25 / 0.24);
   --pad: clamp(28px, 4.18vw, 114px);
-  --nav: clamp(78px, 6.15vw, 96px);
+  --nav: clamp(70px, 5.5vw, 86px);
+  --section-top: calc(var(--nav) + 16px);
   --section: clamp(82px, 9vw, 192px);
+  --footer-min: calc(2 * var(--section) + 10rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 * {
@@ -32,8 +33,12 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav);
   scrollbar-gutter: stable;
+}
+/* Section backgrounds scroll to the top. Keep inner targets clear of the fixed bar. */
+main :focus-visible,
+#work {
+  scroll-margin-top: var(--nav);
 }
 html:has(dialog[open]) {
   overflow: hidden;
@@ -69,8 +74,7 @@ h2 {
 }
 a,
 button,
-input,
-select {
+input {
   color: inherit;
   letter-spacing: inherit;
   font: inherit;
@@ -86,21 +90,17 @@ button {
   cursor: pointer;
 }
 a,
-button,
-summary {
+button {
   touch-action: manipulation;
 }
 input {
   border-radius: 0;
 }
-button,
-summary {
+button {
   text-align: left;
 }
 a:focus-visible,
 button:focus-visible,
-summary:focus-visible,
-select:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 5px;
@@ -218,18 +218,23 @@ select:focus-visible,
   border-color: var(--cream);
 }
 
-/* Frosted navigation darkens over the lighter sections as the page scrolls. */
+/* The floating pill and its top gap fit within --nav. */
 .masthead {
   position: fixed;
-  inset: 0 0 auto;
+  inset: calc(var(--nav) * 0.2) 0 auto;
   z-index: 5;
+  width: 75%;
+  min-width: min-content;
+  height: calc(var(--nav) * 0.75);
+  margin-inline: auto;
+  border: 1px solid var(--light-rule);
+  border-radius: 999px;
   color: var(--cream);
   background-color: var(--mocha);
-  border-bottom: 1px solid var(--light-rule);
   box-shadow: 0 4px 18px rgb(50 35 28 / 0.09);
   transition: background-color 0.35s;
 }
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+@supports (backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px)) {
   .masthead {
     background-color: color-mix(in srgb, var(--mocha) 28%, transparent);
     background-image: linear-gradient(115deg, rgb(255 255 255 / 0.08), transparent 65%);
@@ -247,8 +252,11 @@ select:focus-visible,
   align-items: center;
 }
 .bar {
-  height: var(--nav);
+  height: 100%;
+  padding-inline: clamp(16px, 2vw, 36px);
   justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
 }
 .site-name {
   font-weight: 530;
@@ -256,26 +264,35 @@ select:focus-visible,
   font-size: clamp(1.55rem, 1.95vw, 2.1rem);
   line-height: 1.1;
 }
+.bar .site-name {
+  font-size: clamp(1.125rem, 1.6vw, 1.625rem);
+}
 .nav {
+  font-size: 0.9375rem;
   font-weight: 440;
-  gap: clamp(26px, 2.55vw, 62px);
+  gap: clamp(18px, 2vw, 46px);
   letter-spacing: -0.025em;
 }
 .nav-tools {
-  gap: 8px;
-  margin: 0 -10px 0 -12px;
+  gap: 2px;
+  margin: 0 -10px 0 -6px;
+}
+.nav-tools .icon {
+  width: 20px;
+  height: 20px;
 }
 .nav-tools .menu svg {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   stroke-width: 1.4;
 }
 .contact-link {
   display: grid;
   place-items: center;
-  height: 43px;
-  min-width: clamp(136px, 10.7vw, 175px);
-  padding: 0 24px;
+  height: calc(var(--nav) * 0.52);
+  min-width: clamp(120px, 9vw, 156px);
+  padding: 0 18px;
+  border-radius: 999px;
   background: var(--cream);
   color: var(--mocha);
   transition:
@@ -283,7 +300,7 @@ select:focus-visible,
     color 0.25s;
 }
 .masthead .contact-link:hover {
-  background: var(--green);
+  background: var(--light-rule);
   color: var(--cream);
 }
 .contact-link:focus-visible {
@@ -292,12 +309,17 @@ select:focus-visible,
 
 /* Landscape and playback */
 .hero {
+  /* Extend the background just past the viewport without moving the content. */
+  --hero-bleed: 8px;
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
   overflow: hidden;
-  height: clamp(575px, 81svh, 56.5vw);
+  height: calc(100vh + var(--hero-bleed));
+  height: calc(100dvh + var(--hero-bleed));
+  min-height: calc(320px + var(--hero-bleed));
+  padding-bottom: var(--hero-bleed);
   color: var(--cream);
   background: #30251d;
 }
@@ -336,7 +358,7 @@ select:focus-visible,
   mask-image: linear-gradient(180deg, transparent, black 11%);
   object-fit: cover;
   object-position: 80% top;
-  transform-origin: 77% 44%;
+  /* transform-origin: 77% 44%; */
   animation: drift 27s ease-in-out infinite alternate;
 }
 @keyframes drift {
@@ -402,6 +424,7 @@ h1 {
   align-items: center;
   position: absolute;
   inset: auto var(--pad) clamp(28px, 2.8vw, 60px);
+  margin-bottom: var(--hero-bleed);
 }
 .locale,
 .film-buttons,
@@ -521,7 +544,7 @@ h1 {
   gap: 2vw;
   background: var(--green);
   color: var(--cream);
-  padding-block: clamp(48px, 5vw, 110px) clamp(70px, 7vw, 140px);
+  padding-block: clamp(var(--section-top), 5vw, 110px) clamp(70px, 7vw, 140px);
 }
 .about h2 {
   padding-top: 10px;
@@ -548,7 +571,7 @@ h1 {
 .skills {
   margin: clamp(36px, 4vw, 84px) 0 0;
   border-bottom: 1px solid var(--light-rule);
-  scroll-margin-top: 22px;
+  scroll-margin-top: calc(var(--nav) + 22px);
 }
 .skills div {
   display: grid;
@@ -567,79 +590,158 @@ h1 {
   text-wrap: pretty;
 }
 
-/* EXPERIENCE — The plus icon turns into a close icon for each expanded role. */
+/* EXPERIENCE — The date markers form one line across the scrollable cards. */
 .experience {
   background: var(--latte);
   color: #000;
-  padding-block: clamp(54px, 6.5vw, 144px) clamp(68px, 7vw, 150px);
+  padding-block: clamp(var(--section-top), 6.5vw, 144px) clamp(68px, 7vw, 150px);
+}
+.experience-bar,
+.timeline-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.experience-bar {
+  justify-content: space-between;
+}
+.timeline-nav .circle {
+  border-color: var(--mocha);
+}
+.timeline-nav .circle:enabled:hover {
+  background: var(--mocha);
+  color: var(--cream);
+}
+.timeline-nav .circle:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 .roles {
-  margin-top: clamp(34px, 4vw, 92px);
-  border-bottom: 1px solid var(--mocha);
-}
-details {
-  border-top: 1px solid var(--mocha);
-}
-summary {
+  --role-gap: clamp(18px, 2vw, 42px);
+  --card-pad: clamp(20px, 2.4vw, 48px);
   display: grid;
-  align-items: center;
-  grid-template-columns: 1fr auto 32px;
-  gap: 10px clamp(18px, 2.8vw, 80px);
-  padding-block: clamp(26px, 2.5vw, 68px);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--role-gap)) / 2);
+  column-gap: var(--role-gap);
+  margin: clamp(34px, 4vw, 92px) 0 0;
+  padding: 0 0 12px;
   list-style: none;
-  cursor: pointer;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--coffee) transparent;
 }
-summary::-webkit-details-marker {
-  display: none;
+.roles > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  scroll-snap-align: start;
 }
-.role-title {
-  font-size: clamp(1.65rem, 2.5vw, 4.4rem);
-  letter-spacing: -0.033em;
+.roles .role-dates {
+  position: relative;
+  padding: 0 0 44px var(--card-pad);
+}
+.roles .role-dates::before,
+.roles .role-dates::after {
+  content: "";
+  position: absolute;
+  bottom: 22px;
+}
+.roles .role-dates::before {
+  left: 0;
+  right: calc(-1 * var(--role-gap));
+  height: 1px;
+  background: var(--coffee);
+}
+.roles > li:last-child .role-dates::before {
+  right: 0;
+}
+.roles .role-dates::after {
+  left: var(--card-pad);
+  transform: translateY(50%);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--mocha);
+  border-radius: 50%;
+  background: var(--latte);
+  box-shadow: 0 0 0 5px var(--latte);
+  transition: background-color 0.2s;
+}
+.roles > li:has(.role-card:hover) .role-dates::after,
+.roles:not(:has(.role-card:hover)) > li:has(:focus-visible) .role-dates::after,
+.roles:not(:has(.role-card:hover, :focus-visible)) > li:first-child .role-dates::after {
+  background: var(--mocha);
+}
+.role-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--card-pad);
+  border: 1px solid var(--rule);
+  background: var(--cream);
+  transition: color 0.25s, border-color 0.25s;
+}
+.role-card h3 {
+  font-size: clamp(1.55rem, 2.35vw, 3.25rem);
   line-height: 1.13;
+  letter-spacing: -0.033em;
   text-wrap: balance;
 }
 .role-org {
-  grid-area: 2/1;
-  color: inherit;
-  font-size: clamp(1rem, 1.32vw, 1.8rem);
+  font-size: clamp(1.125rem, 1.35vw, 1.625rem);
+  font-weight: 500;
 }
-.role-dates {
-  grid-area: 1/2;
-  text-align: right;
-  font-size: clamp(1rem, 1.2vw, 1.6rem);
-}
-summary .icon {
-  grid-area: 1/3;
-  justify-self: end;
-  transition: transform 0.3s var(--ease);
-}
-.experience summary:hover {
-  color: var(--mocha);
-}
-details[open] .icon {
-  transform: rotate(45deg);
-}
-details ul {
-  max-width: 55em;
-  margin: 0;
-  padding: 0 0 clamp(32px, 2.9vw, 75px) 1.1em;
-  font-size: clamp(1.0625rem, 1.27vw, 1.65rem);
-  line-height: 1.5;
+.role-org span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.9em;
+  font-weight: 400;
   text-wrap: pretty;
 }
-details li {
-  padding-left: 6px;
+.role-card .role-org {
+  margin: 16px 0 clamp(28px, 3vw, 54px);
 }
-details li + li {
-  margin-top: 0.45em;
+.role-card button {
+  margin-top: auto;
 }
-details li::marker {
-  color: currentColor;
+/* Make the whole card activate its button while retaining the role heading. */
+.role-card button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.role-card:is(:hover, :focus-within) {
+  color: var(--mocha);
+  border-color: currentColor;
+}
+.role-card:is(:hover, :focus-within) .icon {
+  transform: rotate(90deg);
+}
+#role-panel h3 {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.responsibilities {
+  margin: 16px 0 0;
+  padding-left: 1.15em;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.responsibilities li + li {
+  margin-top: 12px;
 }
 
 /* SELECTED WORK — Edit the active and inactive project tabs here. */
 .work {
-  padding-block: clamp(60px, 6.5vw, 150px) var(--section);
+  /* Work and the footer need to fill at least one viewport for #projects to reach the top. */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--footer-min));
+  padding-block: clamp(var(--section-top), 6.5vw, 150px) var(--section);
 }
 .work-bar,
 .work-nav,
@@ -708,6 +810,7 @@ details li::marker {
   isolation: isolate;
   position: relative;
   display: flex;
+  flex-grow: 1;
   align-items: center;
   color: var(--cream);
   background-color: #2b301d;
@@ -734,6 +837,7 @@ details li::marker {
 .covers > * {
   object-fit: cover;
   object-position: 65% center;
+  filter: blur(2px);
   opacity: 0;
   transition:
     opacity 0.8s ease,
@@ -776,13 +880,10 @@ details li::marker {
 .feature-body button {
   margin-top: clamp(24px, 2.5vw, 64px);
 }
-.slider,
-.experiment-nav {
+.slider {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.slider {
   position: absolute;
   right: clamp(26px, 3vw, 88px);
   bottom: clamp(26px, 2.7vw, 66px);
@@ -845,6 +946,7 @@ details li::marker {
 
 /* CONTACT — Social links and footer. */
 footer {
+  min-height: var(--footer-min);
   background: var(--mocha);
   color: var(--cream);
 }
@@ -853,23 +955,25 @@ footer {
 .colophon {
   display: flex;
   align-items: center;
-  justify-content: space-between;
 }
 .contact-row {
+  flex-direction: column;
+  text-align: center;
   padding-block: var(--section);
-  gap: 38px;
-  flex-wrap: wrap;
+  gap: clamp(40px, 30px, 38px);
 }
 .contact-row h2 {
   font-size: clamp(4.25rem, 8vw, 12rem);
 }
 .social {
+  justify-content: center;
   gap: clamp(20px, 2.4vw, 58px);
   font-size: clamp(1.125rem, 1.68vw, 2.6rem);
   letter-spacing: -0.028em;
   flex-wrap: wrap;
 }
 .colophon {
+  justify-content: space-between;
   padding-block: clamp(32px, 3vw, 76px);
   gap: 26px;
   border-top: 1px solid var(--light-rule);
@@ -1013,7 +1117,7 @@ dialog[open] {
 .hits p {
   margin-top: 26px;
 }
-/* VIEW PROJECT — A scrollable panel with the description and technology list. */
+/* DETAILS — Projects and experience use the same slide-in panel. */
 .details-panel {
   inset: 0 0 0 auto;
   width: min(100%, 740px);
@@ -1035,13 +1139,13 @@ dialog[open] {
   min-height: 64px;
   padding-inline: var(--gutter);
 }
-.project-details {
+.detail-body {
   padding: clamp(25px, 2.25vw, 44px) var(--gutter);
 }
-.project-title {
+.detail-title {
   margin-bottom: 23px;
 }
-.project-title h2 {
+.detail-title h2 {
   font-size: clamp(2.45rem, 4.05vw, 3.8rem);
   margin-top: 10px;
   text-wrap: balance;
@@ -1060,8 +1164,7 @@ dialog[open] {
   letter-spacing: -0.028em;
   text-wrap: pretty;
 }
-.story,
-.demo p {
+.story {
   font-size: 1.0625rem;
   margin-top: 15px;
   line-height: 1.55;
@@ -1109,70 +1212,11 @@ dialog[open] {
   max-width: 100%;
 }
 
-/* Optional music and graph examples in the project index. */
-.demo {
-  margin-top: 34px;
-  padding-top: 25px;
-  border-top: 1px solid var(--rule);
-}
-.demo h3 {
-  font-size: 1.55rem;
-  letter-spacing: -0.03em;
-  margin-bottom: 15px;
-}
-.demo select {
-  margin-left: 10px;
-  padding: 7px 14px;
-  border: 1px solid var(--mocha);
-  background: transparent;
-}
-.scale-notes {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 4px;
-  list-style: none;
-  margin: 20px 0 0;
-  padding: 0;
-}
-.scale-notes li {
-  padding-block: 12px;
-  text-align: center;
-  background: var(--fern);
-  color: var(--cream);
-}
-.demo p:first-child {
-  margin-top: 0;
-}
-#network {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-block: 20px;
-  background: var(--fern);
-}
-.experiment-nav {
-  justify-content: space-between;
-}
-.experiment-nav .circle {
-  border-color: var(--rule);
-}
-.experiment-nav .circle:hover {
-  background: var(--green);
-  color: var(--cream);
-}
-.path-status {
-  text-align: center;
-  letter-spacing: -0.03em;
-}
-.path-status span {
-  display: block;
-  font-size: 0.875rem;
-  margin-top: 4px;
-  color: var(--green);
-}
 /* RESPONSIVE LAYOUT — Wide monitors, tablets and phones. */
 @media (min-width: 1850px) {
-  .nav,
+  .nav {
+    font-size: 1.125rem;
+  }
   .tabs button,
   .index-switch,
   .read-project {
@@ -1181,16 +1225,10 @@ dialog[open] {
   .small {
     font-size: 0.9375rem;
   }
-  .contact-link {
-    height: 51px;
-  }
 }
 @media (max-width: 1040px) {
   :root {
-    --nav: 76px;
-  }
-  .hero {
-    height: clamp(555px, 76svh, 72vw);
+    --nav: 68px;
   }
   .landscape {
     object-position: 84% 0%;
@@ -1223,45 +1261,29 @@ dialog[open] {
   .skills div {
     grid-template-columns: 110px 1fr;
   }
-  .role-org {
-    grid-column: 1/3;
-  }
 }
 @media (max-width: 760px) {
   :root {
     --pad: clamp(20px, 5.6vw, 40px);
-    --nav: 68px;
+    --nav: 62px;
     --section: 72px;
   }
   .site-name {
     font-size: 1.4rem;
   }
   .nav {
-    gap: 18px;
+    gap: 12px;
   }
   .nav .text-link {
     display: none;
   }
   .nav-tools {
-    margin-left: -6px;
     gap: 0;
   }
-  .nav-tools .menu svg {
-    width: 23px;
-    height: 23px;
-  }
-  .nav-tools .find svg {
-    width: 20px;
-    height: 20px;
-  }
   .contact-link {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     min-width: auto;
-    padding: 0 18px;
-    height: 38px;
-  }
-  .hero {
-    height: clamp(560px, 78svh, 790px);
+    padding: 0 12px;
   }
   h1 {
     font-size: clamp(6.4rem, 18vw, 8.75rem);
@@ -1397,7 +1419,7 @@ dialog[open] {
   }
   .about {
     display: block;
-    padding-block: 44px 58px;
+    padding-bottom: 58px;
   }
   .profile {
     display: flex;
@@ -1417,7 +1439,7 @@ dialog[open] {
     gap: 7px;
   }
   .experience {
-    padding-block: 48px 54px;
+    padding-bottom: 54px;
   }
   .statement {
     font-size: clamp(2.05rem, 6.5vw, 3.1rem);
@@ -1426,33 +1448,13 @@ dialog[open] {
   .bio {
     font-size: 1.075rem;
   }
-  summary {
-    grid-template-columns: minmax(0, 1fr) 24px;
-    row-gap: 9px;
-    column-gap: 12px;
+  .roles {
+    grid-auto-columns: min(90%, 28rem);
+    --role-gap: 14px;
   }
-  .role-title {
-    font-size: clamp(1.5rem, 5.8vw, 2rem);
-  }
-  .role-org {
-    grid-area: 2/1/3/3;
-    font-size: 1rem;
-    text-wrap: pretty;
-  }
-  .role-dates {
-    grid-area: 3/1/4/3;
-    font-size: 0.9375rem;
-    text-align: left;
-  }
-  summary .icon {
-    grid-area: 1/2;
-    width: 22px;
-    height: 22px;
-    align-self: start;
-    margin-top: 3px;
-  }
-  details ul {
-    font-size: 1rem;
+  .timeline-nav .circle {
+    width: 38px;
+    height: 38px;
   }
   .details-panel {
     --gutter: var(--pad);
@@ -1462,11 +1464,6 @@ dialog[open] {
   }
   .story {
     font-size: 1rem;
-  }
-  .contact-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
   }
   .contact-row h2 {
     font-size: clamp(3.35rem, 11.5vw, 6rem);
@@ -1511,9 +1508,6 @@ dialog[open] {
   .wave {
     gap: 1.7px;
   }
-  .hero {
-    height: clamp(550px, 79svh, 830px);
-  }
   .identity {
     top: 16%;
     gap: 12px;
@@ -1541,9 +1535,6 @@ dialog[open] {
   }
   .film-bar {
     bottom: 22px;
-  }
-  .work {
-    padding-top: 39px;
   }
   .work-bar {
     position: relative;
@@ -1593,9 +1584,6 @@ dialog[open] {
     right: 21px;
     left: 21px;
   }
-  .path-status {
-    font-size: 0.95rem;
-  }
 }
 @media (max-width: 385px) {
   :root {
@@ -1624,6 +1612,9 @@ dialog[open] {
   }
 }
 @media (max-width: 359px) {
+  .experience h2 {
+    font-size: 2rem;
+  }
   .work h2 {
     font-size: 1.925rem;
   }
@@ -1639,11 +1630,13 @@ dialog[open] {
     font-size: 1rem;
     gap: 17px;
   }
-  .contact-link {
-    padding-inline: 12px;
-  }
   .locale {
     font-size: 0.69rem;
+  }
+}
+@media (max-height: 480px) {
+  .identity {
+    top: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
